@@ -30,9 +30,9 @@ with torch.no_grad():
     outputs = model(img_t)
     _, predicted = outputs.max(1)
 
-# 🔹 Clases de ImageNet
-import json, urllib.request
-url = "https://raw.githubusercontent.com/pytorch/hub/master/imagenet_classes.txt"
-imagenet_classes = urllib.request.urlopen(url).read().decode("utf-8").split("\n")
+# 🔹 Clases de ImageNet desde archivo local
+with open("imagenet_classes.txt") as f:
+    imagenet_classes = [line.strip() for line in f.readlines()]
 
 print(f"Predicción: {imagenet_classes[predicted]}")
+
